@@ -8,18 +8,11 @@ target_link_libraries(${PROJECT_NAME}
     project_warnings
 )
 
-add_subdirectory(lib1)
-add_subdirectory(lib2)
-
-target_link_libraries(lib1_src_lib
-  PRIVATE
-    lib2_src_lib
-)
+add_subdirectory(swap)
 
 target_link_libraries(${PROJECT_NAME}
   PRIVATE
-    lib1_src_lib
-    lib2_src_lib
+    swap_src_lib
 )
 
 set_target_properties(${PROJECT_NAME} PROPERTIES

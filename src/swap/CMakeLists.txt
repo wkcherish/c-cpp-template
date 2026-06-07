@@ -1,4 +1,4 @@
-set(PREFIX "lib1")
+set(PREFIX "swap")
 
 file(GLOB_RECURSE ${PREFIX}_SRC_LIST CONFIGURE_DEPENDS
   "${CMAKE_CURRENT_LIST_DIR}/src/*.c"
@@ -25,12 +25,6 @@ target_link_libraries(${PREFIX}_src_lib
 # ========================
 # Third-party dependencies
 # ========================
-find_package(Eigen3 REQUIRED)
-
-target_link_libraries(${PREFIX}_src_lib
-  PUBLIC
-    Eigen3::Eigen
-)
 
 # =======
 # Install
